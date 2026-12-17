@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChildCareFacility } from './ChildCareFacility.js';
+import type { Isco1341SchemeEntry } from './Isco1341SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StaffingAllocation {
+export namespace Isco1341Receipt {
   export type PropertyKeys =
-    | 'allocationId'
-    | 'childCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isExceptionApproved'
-    | 'ratioValue'
-    | 'staffCount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentRecord: $SingleLinkAccessor<ChildCareFacility>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco1341SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllocationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allocationId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ChildCount'
-     */
-    readonly childCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace StaffingAllocation {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace StaffingAllocation {
     /**
      *   property status: active
      *
-     *   display name: 'IsExceptionApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isExceptionApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RatioValue'
+     *   display name: 'ReceiptId'
      */
-    readonly ratioValue: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'StaffCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly staffCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace StaffingAllocation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StaffingAllocation, StaffingAllocation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1341Receipt, Isco1341Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffingAllocation.Props = keyof StaffingAllocation.Props,
-  > = $Osdk.Instance<StaffingAllocation, OPTIONS, K>;
+    K extends keyof Isco1341Receipt.Props = keyof Isco1341Receipt.Props,
+  > = $Osdk.Instance<Isco1341Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffingAllocation.Props = keyof StaffingAllocation.Props,
+    K extends keyof Isco1341Receipt.Props = keyof Isco1341Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StaffingAllocation extends $ObjectTypeDefinition {
+export interface Isco1341Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StaffingAllocation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1341Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StaffingAllocation.ObjectSet;
-    props: StaffingAllocation.Props;
-    linksType: StaffingAllocation.Links;
-    strictProps: StaffingAllocation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StaffingAllocation';
-    description: 'A record of staff-to-child ratio assignments for a given time period at a facility, gated by governor approval for exceptions.';
-    displayName: 'Staffing Allocation';
+    objectSet: Isco1341Receipt.ObjectSet;
+    props: Isco1341Receipt.Props;
+    linksType: Isco1341Receipt.Links;
+    strictProps: Isco1341Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco1341Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-1341.';
+    displayName: 'ISCO-1341 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface StaffingAllocation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentRecord: $ObjectMetadata.Link<ChildCareFacility, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco1341SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllocationId'
+       *   display name: 'CanonicalTargetId'
        */
-      allocationId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChildCount'
-       */
-      childCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface StaffingAllocation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface StaffingAllocation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsExceptionApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isExceptionApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RatioValue'
+       *   display name: 'ReceiptId'
        */
-      ratioValue: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StaffCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      staffCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface StaffingAllocation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StaffingAllocation';
+    rid: 'ri.Isco1341Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StaffingAllocation = {
+export const Isco1341Receipt = {
   type: 'object',
-  apiName: 'StaffingAllocation',
+  apiName: 'Isco1341Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StaffingAllocation',
+    rid: 'ri.Isco1341Receipt',
   },
-} satisfies StaffingAllocation & { internalDoNotUseMetadata: { rid: string } } as StaffingAllocation;
+} satisfies Isco1341Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco1341Receipt;
